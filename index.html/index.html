@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Billing System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-utensils"></i> Restaurant Billing System</h1>
+            <div class="header-buttons">
+                <button class="btn btn-primary" onclick="showMenu()">Menu</button>
+                <button class="btn btn-primary" onclick="showManageMenu()">Manage Menu</button>
+                <button class="btn btn-primary" onclick="showSalesReport()">Sales Report</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Menu Section -->
+            <section id="menu-section" class="section active">
+                <h2>Menu</h2>
+                <div id="menu-grid" class="menu-grid">
+                    <!-- Menu items will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <aside id="cart-section" class="cart-section">
+                <h2><i class="fas fa-shopping-cart"></i> Cart</h2>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">Cart is empty</p>
+                </div>
+                <div class="cart-total">
+                    <div class="total-row grand-total">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn btn-danger" onclick="clearCart()">
+                        <i class="fas fa-trash"></i> Clear Cart
+                    </button>
+                    <button class="btn btn-success" onclick="generateBill()">
+                        <i class="fas fa-file-invoice"></i> Generate Bill
+                    </button>
+                    <button class="btn btn-primary" onclick="printBill()">
+                        <i class="fas fa-print"></i> Print Bill
+                    </button>
+                    <button class="btn btn-pay" onclick="showPayment()">
+                        <i class="fas fa-qrcode"></i> Pay Now
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Manage Menu Modal -->
+        <div id="manage-menu-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeManageMenu()">&times;</span>
+                <h2>Manage Menu</h2>
+                <div class="manage-menu-form">
+                    <input type="text" id="item-name" placeholder="Item Name">
+                    <input type="number" id="item-price" placeholder="Price" step="0.01">
+                    <input type="text" id="item-image" placeholder="Image URL">
+                    <button class="btn btn-primary" onclick="addMenuItem()">Add Item</button>
+                </div>
+                <div id="manage-menu-list" class="manage-menu-list">
+                    <!-- Menu items for management will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Report Modal -->
+        <div id="sales-report-modal" class="modal">
+            <div class="modal-content large">
+                <span class="close" onclick="closeSalesReport()">&times;</span>
+                <h2>Monthly Sales Report</h2>
+                <div class="report-filters">
+                    <label>Select Month:</label>
+                    <input type="month" id="report-month" onchange="loadSalesReport()">
+                </div>
+                <div id="sales-report-content" class="sales-report-content">
+                    <!-- Sales report will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div id="payment-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closePayment()">&times;</span>
+                <h2>Payment</h2>
+                <div id="qr-code-container" class="qr-code-container">
+                    <!-- QR code will be generated here -->
+                </div>
+                <p class="payment-amount">Amount to Pay: <span id="payment-amount">₹0.00</span></p>
+                <button class="btn btn-success" onclick="completePayment()">Complete Payment</button>
+            </div>
+        </div>
+
+        <!-- Bill Print Section (Hidden) -->
+        <div id="bill-print" class="bill-print">
+            <!-- Bill content will be generated here -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
